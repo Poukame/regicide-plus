@@ -13,16 +13,25 @@ export interface Settings {
 const DEFAULT_SETTINGS: Settings = { showReminders: true, music: false, soundFx: false };
 const STORAGE_KEY = 'regicide.settings';
 
-let sounds: { validate: HTMLAudioElement; back: HTMLAudioElement; ambiance: HTMLAudioElement } | null = null;
-function getSounds() {
-	if (!sounds) {
-		sounds = { validate: new Audio(clickValidateSrc), back: new Audio(clickReturnSrc), ambiance: new Audio(ambianceSrc) };
-		sounds.validate.volume = 0.5;
-		sounds.back.volume = 0.5;
-		sounds.ambiance.volume = 0.3;
-		sounds.ambiance.loop = true;
+/** Audio files are only created (and downloaded) the first time they are needed */
+let clicks: { validate: HTMLAudioElement; back: HTMLAudioElement } | null = null;
+function getClicks() {
+	if (!clicks) {
+		clicks = { validate: new Audio(clickValidateSrc), back: new Audio(clickReturnSrc) };
+		clicks.validate.volume = 0.5;
+		clicks.back.volume = 0.5;
 	}
-	return sounds;
+	return clicks;
+}
+
+let ambiance: HTMLAudioElement | null = null;
+function getAmbiance() {
+	if (!ambiance) {
+		ambiance = new Audio(ambianceSrc);
+		ambiance.volume = 0.3;
+		ambiance.loop = true;
+	}
+	return ambiance;
 }
 
 interface BeforeInstallPromptEvent extends Event {
@@ -63,13 +72,14 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
 	}, []);
 
 	useEffect(() => {
-		const { ambiance } = getSounds();
 		if (settings.music) {
-			ambiance.play().catch(() => {
-				/* autoplay blocked until the next user gesture */
-			});
+			getAmbiance()
+				.play()
+				.catch(() => {
+					/* autoplay blocked until the next user gesture */
+				});
 		} else {
-			ambiance.pause();
+			ambiance?.pause();
 		}
 	}, [settings.music]);
 
@@ -78,7 +88,7 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
 	const playClick = useCallback(
 		(kind: 'validate' | 'back' = 'validate') => {
 			if (!settings.soundFx) return;
-			const sound = kind === 'back' ? getSounds().back : getSounds().validate;
+			const sound = getClicks()[kind];
 			sound.currentTime = 0;
 			sound.play().catch(() => undefined);
 		},
