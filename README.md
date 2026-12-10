@@ -10,12 +10,18 @@ In the online version on BGA, there are some interesting options to increase or 
 
 I found them interesting and was disappointed by the official app not proposing them. So I decided to create one that would include options for more challenging plays and some quality of life improvements.
 
-## Screenshot and GIF
+## Screenshots
 
-![Screenshot 1](./src/assets/images/screenshot_1.webp)
-![Screenshot 2](./src/assets/images/screenshot_2.webp)
-![Screenshot 3](./src/assets/images/screenshot_3.webp)
-![Screenshot 4](./src/assets/images/screenshot_4.webp)
+<p>
+  <img src="./src/assets/images/screenshot_1.webp" width="200" alt="Game options" />
+  <img src="./src/assets/images/screenshot_2.webp" width="200" alt="Choosing the next enemy" />
+  <img src="./src/assets/images/screenshot_5.webp" width="200" alt="Building a combo" />
+</p>
+<p>
+  <img src="./src/assets/images/screenshot_3.webp" width="200" alt="Fight screen, dark theme" />
+  <img src="./src/assets/images/screenshot_4.webp" width="200" alt="Fight screen, light theme" />
+</p>
+
 ## Features
 
 Everything from the official companion app plus:
@@ -23,7 +29,10 @@ Everything from the official companion app plus:
 - Choose from advanced options: enemies health, enemy attack, max combo card, max animal companion card...
 - Progress percentage that allows you to compare your score in the most challenging battles,
 - Actions reminders (heal, draw cards, perfect kill...) so you don't forget or need to calculate things,
-- Use the app in landscape or portrait mode,
+- Undo any action, even after an enemy is defeated,
+- Dark (card table) and light (parchment) themes,
+- Your game is saved on the device, so it survives a closed tab,
+- Designed for phones first, and works in landscape or portrait mode,
 - Install the app on your computer or phone and acts like a native app with OFFLINE mode
 
 ## Source Code
@@ -35,7 +44,8 @@ Built using:
 - [React](https://github.com/facebook/react)
 - [Chakra UI](https://github.com/chakra-ui/chakra-ui)
 - [Vite](https://github.com/vitejs/vite) and [VitePWA](https://github.com/antfu/vite-plugin-pwa)
-- [Iconify](https://icon-sets.iconify.design/)
+- [Lucide](https://lucide.dev/) icons
+- [Vitest](https://vitest.dev/) for the game logic tests
 
 ## Credits
 
@@ -45,11 +55,11 @@ Thanks to [Badgers From Mars](https://www.badgersfrommars.com/regicide) for Regi
 
 ### Fonts
 
-Vecna by [fontspace.com](https://www.fontspace.com/vecna-font-f20510)
+[Cinzel](https://fonts.google.com/specimen/Cinzel) and [Inter](https://rsms.me/inter/), both under the SIL Open Font License, served with [Fontsource](https://fontsource.org/)
 
-### Musics
+### Music
 
-"Viking Intro" and "Celtic Ambiance" by Alexander Nakarada ([www.serpentsoundstudios.com](https://www.serpentsoundstudios.com/) Licensed under Creative Commons BY Attribution 4.0 License https://creativecommons.org/licenses/by/4.0/
+"Celtic Ambiance" by Alexander Nakarada ([www.serpentsoundstudios.com](https://www.serpentsoundstudios.com/)), licensed under Creative Commons BY Attribution 4.0 License https://creativecommons.org/licenses/by/4.0/
 
 ### Sound Fx
 
