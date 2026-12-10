@@ -73,9 +73,11 @@ export default function OptionsScreen({ state, dispatch }: ScreenProps) {
 			</Flex>
 
 			{GROUPS.map((group) => (
-				<Box key={group.key} bg='surface' borderRadius='18px' p='4' as='fieldset'>
-					<Flex justify='space-between' align='baseline' gap='2' as='legend' w='100%' mb='1'>
-						<Text fontWeight='600'>{group.title}</Text>
+				<Box key={group.key} bg='surface' borderRadius='18px' p='4' role='group' aria-labelledby={`option-${group.key}`}>
+					<Flex justify='space-between' align='baseline' gap='2' mb='1'>
+						<Text fontWeight='600' id={`option-${group.key}`}>
+							{group.title}
+						</Text>
 						<Text fontSize='xs' color='textMuted' whiteSpace='nowrap'>
 							Default {defaultLabel(group)}
 						</Text>
